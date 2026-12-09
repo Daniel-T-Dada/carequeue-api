@@ -7,19 +7,21 @@ import { env } from '@/config/env.js';
 import { connectDB } from '@/config/db.js';
 import { initSocket } from '@/config/socket.js';
 import { setupSwagger } from '@/config/swagger.js';
-import { errorHandler, notFoundHandler } from '@/middlewares/error.middleware.js';
-
 import apiRoutes from '@/routes/index.js';
+import { errorHandler, notFoundHandler } from '@/middlewares/error.middleware.js';
 
 const app = express();
 const httpServer = http.createServer(app);
-
 
 // Initialize Socket.io
 initSocket(httpServer);
 
 // Global Middlewares
-app.use(helmet());
+app.use(
+    helmet({
+        contentSecurityPolicy: false,
+    })
+);
 app.use(cors({ origin: '*' }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -39,20 +41,6 @@ setupSwagger(app);
  *     responses:
  *       200:
  *         description: API is healthy
- *         content:
- *           application/json:
- *             schema:
- *               type: object
- *               properties:
- *                 success:
- *                   type: boolean
- *                   example: true
- *                 message:
- *                   type: string
- *                   example: CareQueue API is running
- *                 timestamp:
- *                   type: string
- *                   format: date-time
  */
 app.get('/api/health', (_req: Request, res: Response) => {
     res.status(200).json({
