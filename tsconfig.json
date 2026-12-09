@@ -1,0 +1,32 @@
+{
+  "compilerOptions": {
+    "rootDir": "./app",
+    "outDir": "./dist",
+    "paths": {
+      "@/*": ["./app/*"]
+    },
+
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "target": "esnext",
+    "lib": ["esnext"],
+    "types": ["node"],
+
+    "strict": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "moduleDetection": "force",
+    "skipLibCheck": true,
+
+    "verbatimModuleSyntax": false,
+    "noUncheckedIndexedAccess": false,
+    "exactOptionalPropertyTypes": false,
+
+    "sourceMap": true,
+    "declaration": false
+  },
+  "include": ["app/**/*"],
+  "exclude": ["node_modules", "dist"]
+}
